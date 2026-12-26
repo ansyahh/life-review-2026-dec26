@@ -4,8 +4,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
+// Tightened after the first test run: dropped the padding ("out of five",
+// "finally", "promptly") and moved "four years" to the end, so the demotion
+// lands as the punchline in one breath.
 const REVIEW =
-  "Two stars out of five: 2026 finally gave me my informatics degree after four long years, then promptly demoted me to the unpaid manager of an AI that now does the job I studied for.";
+  "Two stars: 2026 gave me my informatics degree, then demoted me to unpaid manager of an AI that does the job I studied four years for.";
 
 function checkLine(line: string): void {
   const chars = [...line].length;
@@ -17,6 +20,9 @@ function checkLine(line: string): void {
   }
   if (/[\r\n]/.test(line)) {
     throw new Error("review must be a single line");
+  }
+  if (line !== line.trim()) {
+    throw new Error("review must not start or end with whitespace");
   }
 }
 
